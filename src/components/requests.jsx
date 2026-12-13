@@ -7,7 +7,7 @@ import { addRequests } from "../utils/requestSlice";
 const Requests = () => {
   const dispatch = useDispatch();
   const [message, setmessage] = useState("");
-  const [status , setStatus] = useState({})
+  const [status, setStatus] = useState({});
   const requests = useSelector((state) => state.request);
 
   const fetchRequests = async () => {
@@ -30,15 +30,15 @@ const Requests = () => {
         { withCredentials: true },
       );
       console.log("accepted res ", res.data);
-    //   setStatus(res.data.data.status)
+      //   setStatus(res.data.data.status)
       setmessage(res?.data?.message);
-      setStatus((prev)=>({
+      setStatus((prev) => ({
         ...prev,
-        [_id] : res?.data?.data?.status
-      }))
-      setTimeout(()=>{
-        setmessage("")
-      },5000)
+        [_id]: res?.data?.data?.status,
+      }));
+      setTimeout(() => {
+        setmessage("");
+      }, 5000);
     } catch (err) {
       console.log(err.message);
     }
@@ -47,7 +47,7 @@ const Requests = () => {
     fetchRequests();
   }, []);
   if (requests.length === 0) {
-    return <h1>You dont have any connection request yet !</h1>;
+    return <h1 className="text-bold text-2xl pb-4 text-center">You dont have any connection request yet !</h1>;
   }
   return (
     <div className="mx-auto max-w-4xl px-4">
@@ -79,39 +79,43 @@ const Requests = () => {
                       </div>
                     )}
                   </div>
-                 {status[i._id] ? <>
-                  <button
-                    className={`btn ${status[i._id]==="Accepted" ? "btn-success" : "btn-error"} btn-ghost` }
-                  >
-                   {status[i._id]}
-                  </button>
-                 
-                 </>:
-                   <>
-                  <button
-                    className="btn btn-success btn-ghost"
-                    onClick={() => handleReviewRequest("accepted", i._id)}
-                  >
-                    Accept
-                  </button>
-                  <button
-                    className="btn btn-error btn-ghost"
-                    onClick={() => handleReviewRequest("rejected", i._id)}
-                  >
-                    Reject
-                  </button>
-                  </>}
+                  {status[i._id] ? (
+                    <>
+                      <button
+                        className={`btn ${status[i._id] === "Accepted" ? "btn-success" : "btn-error"} btn-ghost`}
+                      >
+                        {status[i._id]}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        className="btn btn-success btn-ghost"
+                        onClick={() => handleReviewRequest("accepted", i._id)}
+                      >
+                        Accept
+                      </button>
+                      <button
+                        className="btn btn-error btn-ghost"
+                        onClick={() => handleReviewRequest("rejected", i._id)}
+                      >
+                        Reject
+                      </button>
+                    </>
+                  )}
                 </li>
               );
             })}
           </ul>
         )}
       </div>
-      {message && <div className="toast toast-top toast-center">
-  <div className="alert alert-info">
-    <span>{message}</span>
-  </div>
-</div>}
+      {message && (
+        <div className="toast toast-top toast-center">
+          <div className="alert alert-info">
+            <span>{message}</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

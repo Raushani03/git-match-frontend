@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useDispatch } from 'react-redux';
 import { addUser ,removeUser } from '../utils/userSlice';
 import { BASE_URL } from "../utils/constants"
-import { useNavigate } from 'react-router-dom';
+import { useNavigate,Link } from 'react-router-dom';
 
 const Login = () => {
     const [email,setEmail] = useState("")
@@ -23,7 +23,7 @@ const Login = () => {
     const data = res.data 
     console.log("returned data :",data)
     dispatch(addUser(data))
-    navigate("/")
+    navigate("/profile")
 }
     
     catch(err){
@@ -35,7 +35,7 @@ const Login = () => {
     }
 
     return (
-        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto mt-20">
+    <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto mt-20">
   <legend className="fieldset-legend">Login</legend>
 
   <label className="label">Email</label>
@@ -45,6 +45,10 @@ const Login = () => {
   <input type="password" className="input" placeholder="Password" value = {pw} onChange={(e)=>setPw(e.target.value)}/>
   {error && <span className="text-red-500">{error}</span>}
   <button className="btn btn-neutral mt-4" onClick={handleLogin}>Login</button>
+  <div>
+    <span>New User ? SignUp</span>
+    <Link to = "/signUp"> Here </Link>
+  </div>
 </fieldset>
     );
 };

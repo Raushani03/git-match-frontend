@@ -23,7 +23,7 @@ const Connections = () => {
     fetchConnections();
   }, []);
 if(connection.length ===0){
-    return <h1>You dont have any connections yet !</h1>
+    return <h1 className="text-bold text-2xl pb-4">You dont have any connections yet !</h1>
 }
   return (
     <div className="mx-auto max-w-4xl px-4">

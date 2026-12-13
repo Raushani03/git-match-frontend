@@ -10,6 +10,7 @@ import Feed from "./components/feed"
 import Logout from "./components/logout"
 import Connections from "./components/connections"
 import Requests from "./components/requests"
+import SignUp from "./components/signup"
 function App() {
 
   return (
@@ -23,6 +24,7 @@ function App() {
     <Route path = '/logout' element = {<Logout/>} > </Route>
     <Route path ='/connections' element = {<Connections/>} > </Route>
     <Route path ='/requests' element = {<Requests/>} > </Route>
+    <Route path ='/signup' element = {<SignUp/>} ></Route>
    </Route> 
 </Routes>
 </BrowserRouter>

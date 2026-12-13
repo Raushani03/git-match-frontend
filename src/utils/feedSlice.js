@@ -4,11 +4,17 @@ const feedSlice = createSlice({
     name : "feed",
     initialState : null,
     reducers : {
-        addToFeet : (state,action)=>{
+        addToFeed : (state,action)=>{
             return action.payload
         },
+        removeFromFeed :(state,action)=>{
+            const newfeed = state.filter((i)=>{
+             return i._id !== action.payload
+            })
+            return newfeed ;
+        }
     }
 })
 
 export default feedSlice.reducer ;
-export const {addToFeet} = feedSlice.actions;
+export const {addToFeed , removeFromFeed} = feedSlice.actions;
